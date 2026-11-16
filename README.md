@@ -12,16 +12,49 @@
 </p>
 
 <p align="center">
+  <a href="#configuration">Configuration</a> ·
   <a href="#install">Install</a> ·
   <a href="https://github.com/krate-apps/fleet">Fleet</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket">Official bucket</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket/blob/main/extensions.md">All extensions</a> ·
   <a href="https://github.com/krate-apps/fleet/blob/main/docs/developer/create-extension.md">Create an extension</a>
+
 </p>
 
 ---
 
 <p align="center"><code>org.fleet.rssfeeds</code> · official Fleet extension · SDK worker package</p>
+
+
+<!-- fleet-config:start -->
+## Configuration
+
+Turn this extension **on/off** with **Extensions → Activate / Deactivate**. There is no separate Enabled checkbox in settings; Apply only saves options. After a Fleet host upgrade, use **Reload workers** if RPC returns `extension worker not active`.
+
+### Parameters
+
+#### Add or update feed
+
+Add a feed URL, then optionally filter titles and pick where torrents land.
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Feed URL (`url`) | url | yes | Placeholder: `https://example.com/feed.xml` |
+| Torrent label (`label`) | text | no | Placeholder: `movies` |
+| loginmgr account name (optional) (`loginAccount`) | text | no | Placeholder: `tracker-account` Advanced (under More options). |
+| Include title regex (RE2) (`includeRegex`) | text | no | Placeholder: `1080p\|Bluray` Advanced (under More options). |
+| Exclude title regex (RE2) (`excludeRegex`) | text | no | Placeholder: `CAM\|TS` Advanced (under More options). |
+| Poll interval seconds (min 60) (`intervalSec`) | number | no | How often the worker wakes up. Placeholder: `60` Advanced (under More options). |
+| Intake gatewayId (optional) (`gatewayId`) | text | no | Registered client id (local-rtorrent, or a gateway id). Placeholder: `local-rtorrent` Advanced (under More options). |
+
+### Actions
+
+| Action | Notes |
+| --- | --- |
+| Poll feeds now | Primary; Target: `global` |
+| Show feed status | Target: `global` |
+
+<!-- fleet-config:end -->
 
 ## Install
 
