@@ -1,96 +1,96 @@
 {
-  "schema": 1,
+  "schema": 2,
   "extensionId": "org.fleet.rssfeeds",
   "pages": [
     {
       "id": "feeds",
-      "title": "RSS Feeds",
+      "title": "pages.feeds.title",
       "route": "/ext/org.fleet.rssfeeds/feeds"
     }
   ],
   "actions": [
     {
       "id": "refresh-feeds",
-      "label": "Poll feeds now",
+      "label": "actions.refresh-feeds.label",
       "target": "global",
       "primary": true
     },
     {
       "id": "show-status",
-      "label": "Show feed status",
+      "label": "actions.show-status.label",
       "target": "global"
     }
   ],
   "panels": [
     {
       "id": "rss-status",
-      "title": "RSS",
+      "title": "panels.rss-status.title",
       "placement": "sidebar"
     }
   ],
   "forms": [
     {
       "id": "add-feed",
-      "title": "Add or update feed",
+      "title": "forms.add-feed.title",
       "fields": [
         {
           "name": "url",
-          "label": "Feed URL",
+          "label": "forms.add-feed.fields.url.label",
           "kind": "url",
           "required": true,
-          "placeholder": "https://example.com/feed.xml"
+          "placeholder": "forms.add-feed.fields.url.placeholder"
         },
         {
           "name": "label",
-          "label": "Torrent label",
+          "label": "forms.add-feed.fields.label.label",
           "kind": "text",
-          "placeholder": "movies"
+          "placeholder": "forms.add-feed.fields.label.placeholder"
         },
         {
           "name": "loginAccount",
-          "label": "loginmgr account name (optional)",
+          "label": "forms.add-feed.fields.loginAccount.label",
           "kind": "text",
-          "placeholder": "tracker-account",
+          "placeholder": "forms.add-feed.fields.loginAccount.placeholder",
           "advanced": true
         },
         {
           "name": "includeRegex",
-          "label": "Include title regex (RE2)",
+          "label": "forms.add-feed.fields.includeRegex.label",
           "kind": "text",
-          "placeholder": "1080p|Bluray",
+          "placeholder": "forms.add-feed.fields.includeRegex.placeholder",
           "advanced": true
         },
         {
           "name": "excludeRegex",
-          "label": "Exclude title regex (RE2)",
+          "label": "forms.add-feed.fields.excludeRegex.label",
           "kind": "text",
-          "placeholder": "CAM|TS",
+          "placeholder": "forms.add-feed.fields.excludeRegex.placeholder",
           "advanced": true
         },
         {
           "name": "intervalSec",
-          "label": "Poll interval seconds (min 60)",
+          "label": "forms.add-feed.fields.intervalSec.label",
           "kind": "number",
-          "help": "How often the worker wakes up.",
-          "placeholder": "60",
+          "help": "forms.add-feed.fields.intervalSec.help",
+          "placeholder": "forms.add-feed.fields.intervalSec.placeholder",
           "advanced": true
         },
         {
           "name": "gatewayId",
-          "label": "Intake gatewayId (optional)",
+          "label": "forms.add-feed.fields.gatewayId.label",
           "kind": "text",
-          "help": "Registered client id (local-rtorrent, or a gateway id).",
-          "placeholder": "local-rtorrent",
+          "help": "forms.add-feed.fields.gatewayId.help",
+          "placeholder": "forms.add-feed.fields.gatewayId.placeholder",
           "advanced": true
         },
         {
           "name": "enabled",
-          "label": "Enabled",
+          "label": "forms.add-feed.fields.enabled.label",
           "kind": "boolean",
-          "help": "Master switch for this worker."
+          "help": "forms.add-feed.fields.enabled.help"
         }
       ],
-      "description": "Add a feed URL, then optionally filter titles and pick where torrents land."
+      "description": "forms.add-feed.description"
     }
   ]
 }
